@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Vidyora AI</string>
+    <string name="brand_tagline">Learn Smarter. Think Deeper. Achieve More.</string>
+    <string name="vidyora_learn_name">Vidyora Learn</string>
+    <string name="vidyora_control_name">Vidyora Control</string>
+    <string name="vidyora_genius_name">Vidyora Genius</string>
+    <string name="vidyora_circle_name">Vidyora Circle</string>
+    <string name="vidyora_insights_name">Vidyora Insights</string>
+</resources>

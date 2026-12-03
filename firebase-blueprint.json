@@ -1,0 +1,462 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized platform owner or delegated administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin", "moderator"] },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "displayName", "createdAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Owner-configured global platform branding, academic boards, classes, AI limits, and maintenance settings.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "communityEnabled": { "type": "boolean" },
+        "aiTutorEnabled": { "type": "boolean" },
+        "razorpayMode": { "type": "string", "enum": ["test", "live"] },
+        "boards": { "type": "array" },
+        "classes": { "type": "array" },
+        "freeDailyAiQuota": { "type": "integer" },
+        "proDailyAiQuota": { "type": "integer" },
+        "premiumDailyAiQuota": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "tagline", "supportEmail", "maintenanceMode", "communityEnabled", "aiTutorEnabled", "razorpayMode", "boards", "classes", "freeDailyAiQuota", "proDailyAiQuota", "premiumDailyAiQuota", "updatedAt"]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Owner-managed subscription tier definition (Free, Pro, Premium).",
+      "type": "object",
+      "properties": {
+        "planCode": { "type": "string", "enum": ["free", "pro", "premium"] },
+        "title": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "billingPeriod": { "type": "string" },
+        "description": { "type": "string" },
+        "dailyAiQuota": { "type": "integer" },
+        "features": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["planCode", "title", "priceInr", "billingPeriod", "description", "dailyAiQuota", "features", "active", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile and academic preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "studentClass": { "type": "string" },
+        "board": { "type": "string" },
+        "subjects": { "type": "array" },
+        "learningPreference": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "owner", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "deletion_requested"] },
+        "dailyGoalMinutes": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "totalStudyMinutes": { "type": "integer" },
+        "completedChaptersCount": { "type": "integer" },
+        "communityOptIn": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "deletionRequested": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "studentClass", "board", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "Genuine user subscription entitlement record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "planId": { "type": "string", "enum": ["free", "pro", "premium"] },
+        "status": { "type": "string", "enum": ["active", "pending", "cancelled", "expired"] },
+        "amountInr": { "type": "integer" },
+        "billingPeriod": { "type": "string" },
+        "autoRenew": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "planId", "status", "amountInr", "billingPeriod", "autoRenew", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Razorpay order, payment verification, and settlement tracking record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "planId": { "type": "string", "enum": ["free", "pro", "premium"] },
+        "orderRef": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending_verification", "captured", "settled", "failed", "refunded"] },
+        "settlementStatus": { "type": "string", "enum": ["not_settled", "awaiting_provider", "settled"] },
+        "mode": { "type": "string", "enum": ["test", "live"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "planId", "orderRef", "amountInr", "status", "settlementStatus", "mode", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Owner-managed academic subject.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "board": { "type": "string" },
+        "studentClass": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "published": { "type": "boolean" },
+        "chapterCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "board", "studentClass", "published", "createdAt", "updatedAt"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Owner-managed chapter within a subject.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "studentClass": { "type": "string" },
+        "board": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyFormulas": { "type": "array" },
+        "orderIndex": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "subjectName", "studentClass", "board", "title", "summary", "orderIndex", "published", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Original or licensed study note with full copyright & attribution metadata.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "topicTitle": { "type": "string" },
+        "studentClass": { "type": "string" },
+        "board": { "type": "string" },
+        "contentMarkdown": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "ownershipInfo": { "type": "string" },
+        "licenseType": { "type": "string" },
+        "sourceAttribution": { "type": "string" },
+        "copyrightNotice": { "type": "string" },
+        "downloadPermitted": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "subjectName", "chapterId", "chapterTitle", "topicTitle", "studentClass", "board", "contentMarkdown", "creatorName", "ownershipInfo", "licenseType", "sourceAttribution", "copyrightNotice", "downloadPermitted", "published", "createdAt", "updatedAt"]
+    },
+    "QuizSet": {
+      "title": "QuizSet",
+      "description": "Owner-managed or curriculum quiz bank.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "quizType": { "type": "string", "enum": ["chapter", "topic", "subject", "mock"] },
+        "durationMinutes": { "type": "integer" },
+        "questions": { "type": "array" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "subjectName", "chapterId", "chapterTitle", "title", "quizType", "durationMinutes", "questions", "published", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Owner-published platform announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "active", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Student support or feedback request managed by Owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "category": { "type": "string", "enum": ["support", "feedback", "bug", "deletion"] },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Privacy-safe moderated student community discussion post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "upvotes": { "type": "integer" },
+        "reportCount": { "type": "integer" },
+        "hidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorHandle", "subjectName", "chapterTitle", "title", "body", "upvotes", "reportCount", "hidden", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Owner security & administrative action audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "target", "details", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Student quiz attempt record under users/{userId}/quizAttempts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quizId": { "type": "string" },
+        "quizTitle": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "timeSpentSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "quizId", "quizTitle", "subjectName", "chapterTitle", "score", "totalQuestions", "timeSpentSeconds", "createdAt"]
+    },
+    "MistakeItem": {
+      "title": "MistakeItem",
+      "description": "Personal mistake book entry under users/{userId}/mistakeBook.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "question": { "type": "string" },
+        "studentAnswer": { "type": "string" },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "mistakeCount": { "type": "integer" },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "question", "studentAnswer", "correctAnswer", "explanation", "subjectName", "chapterTitle", "mistakeCount", "mastered", "createdAt", "updatedAt"]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "Spaced-repetition flashcard under users/{userId}/flashcards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "source": { "type": "string", "enum": ["manual", "ai"] },
+        "confidenceLevel": { "type": "integer" },
+        "reviewCount": { "type": "integer" },
+        "nextReviewEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subjectName", "chapterTitle", "front", "back", "source", "confidenceLevel", "reviewCount", "nextReviewEpochMs", "createdAt", "updatedAt"]
+    },
+    "StudyPlanItem": {
+      "title": "StudyPlanItem",
+      "description": "Personalized study schedule item under users/{userId}/studyPlans.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dayLabel": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "sessionType": { "type": "string", "enum": ["study", "revision", "practice", "break"] },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "generatedByAi": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dayLabel", "timeSlot", "subjectName", "taskTitle", "sessionType", "durationMinutes", "completed", "generatedByAi", "createdAt", "updatedAt"]
+    },
+    "StudySessionItem": {
+      "title": "StudySessionItem",
+      "description": "Focus timer / study session log under users/{userId}/studySessions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "mode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subjectName", "durationMinutes", "mode", "createdAt"]
+    },
+    "AiConversationMessage": {
+      "title": "AiConversationMessage",
+      "description": "Vidyora Genius AI Tutor chat message under users/{userId}/aiConversations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "mode": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "text": { "type": "string" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "mode", "subjectName", "text", "bookmarked", "createdAt"]
+    },
+    "BookmarkItem": {
+      "title": "BookmarkItem",
+      "description": "Student bookmark under users/{userId}/bookmarks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["note", "ai_answer", "formula"] },
+        "refId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "refId", "title", "subtitle", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Platform owner & administrator role records."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Owner-managed platform settings and branding."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPlan" },
+      "description": "Subscription tier configurations."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and preferences."
+    },
+    "/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "Subscription records scoped by userId."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Razorpay order and settlement records scoped by userId."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Academic subjects managed by owner."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Academic chapters managed by owner."
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Published study notes with copyright metadata."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizSet" },
+      "description": "Curriculum quizzes and question banks."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support, feedback, and deletion requests."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Moderated Vidyora Circle community posts."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Owner security audit logs."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student quiz attempts."
+    },
+    "/users/{userId}/mistakeBook/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeItem" },
+      "description": "Personal mistake book."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "Spaced-repetition flashcards."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanItem" },
+      "description": "Personalized study schedule."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySessionItem" },
+      "description": "Focus timer & study session logs."
+    },
+    "/users/{userId}/aiConversations/{convId}": {
+      "schema": { "$ref": "#/entities/AiConversationMessage" },
+      "description": "Vidyora Genius AI tutor conversation history."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/BookmarkItem" },
+      "description": "Saved notes, AI answers, and formulas."
+    }
+  }
+}
